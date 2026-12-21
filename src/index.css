@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --cream: 250 248 245;   /* #FAF8F5 */
+  --on: 255 255 255;
+  --paper: 255 255 254;
+  --ink: 52 47 43;
+  --muted: 117 109 101;
+  --line: 234 227 217;
+  --sage: 138 154 134;    /* #8A9A86 */
+  --sage-deep: 86 102 83;
+  --sage-soft: 232 237 230;
+  --rose: 216 167 167;    /* #D8A7A7 */
+  --rose-deep: 158 92 92;
+  --rose-soft: 248 236 234;
+  --gold: 197 160 89;     /* #C5A059 */
+  --gold-deep: 140 108 46;
+  --gold-soft: 247 239 222;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --cream: 27 30 27; --on: 27 30 27; --paper: 36 40 36; --ink: 238 232 222; --muted: 172 165 154; --line: 58 64 57;
+    --sage: 150 168 146; --sage-deep: 180 200 174; --sage-soft: 46 55 45;
+    --rose: 216 167 167; --rose-deep: 232 178 178; --rose-soft: 64 46 46;
+    --gold: 214 180 110; --gold-deep: 222 192 128; --gold-soft: 62 54 38;
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --cream: 27 30 27; --on: 27 30 27; --paper: 36 40 36; --ink: 238 232 222; --muted: 172 165 154; --line: 58 64 57;
+  --sage: 150 168 146; --sage-deep: 180 200 174; --sage-soft: 46 55 45;
+  --rose: 216 167 167; --rose-deep: 232 178 178; --rose-soft: 64 46 46;
+  --gold: 214 180 110; --gold-deep: 222 192 128; --gold-soft: 62 54 38;
+}
+
+* { min-width: 0; -webkit-tap-highlight-color: transparent; }
+html { background: rgb(var(--cream)); }
+body { margin: 0; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+input, textarea, select { font-size: 16px; }
+:focus-visible { outline: 2px solid rgb(var(--gold)); outline-offset: 2px; }
+mark { background: rgb(var(--gold) / .28); color: inherit; border-radius: 3px; padding: 0 1px; }
+
+.floral svg { display: block; width: 100%; height: 100%; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.pt-safe { padding-top: env(safe-area-inset-top); }
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 8px); }
+
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+@keyframes sheet { from { transform: translateY(100%) } to { transform: none } }
+@keyframes pop { 0% { transform: scale(1) } 40% { transform: scale(1.28) } 100% { transform: scale(1) } }
+.anim-fade { animation: fade-in .22s ease-out both; }
+.anim-rise { animation: rise .38s cubic-bezier(.2,.7,.2,1) both; }
+.anim-sheet { animation: sheet .34s cubic-bezier(.2,.8,.2,1) both; }
+@media (min-width: 640px) { .anim-sheet { animation: rise .3s cubic-bezier(.2,.7,.2,1) both; } }
+.anim-pop { animation: pop .35s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
